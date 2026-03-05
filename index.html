@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>FlexTalk · gym where conversation meets fitness</title>
+  <!-- Google Font & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: #0b0e14;
+      color: #e5e9f0;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom variables */
+    :root {
+      --bg-dark: #0b0e14;
+      --bg-card: #1a1e28;
+      --accent: #f97316;       /* energetic orange */
+      --accent-glow: #fb923c;
+      --text-light: #f0f4fa;
+      --text-muted: #9aa4b8;
+      --border-glow: rgba(249, 115, 22, 0.3);
+      --chat-bg: #1e2432;
+    }
+
+    /* layout & utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    h2 i {
+      color: var(--accent);
+      margin-right: 0.5rem;
+    }
+
+    .section-subhead {
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin-bottom: 3rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 1.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--text-light);
+      padding: 0.8rem 2.2rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      font-size: 1rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0e14;
+      border: 2px solid var(--accent);
+      box-shadow: 0 8px 20px -8px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px var(--border-glow);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #0b0e14;
+      border-color: var(--accent);
+    }
+
+    /* header / navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 14, 20, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(249, 115, 22, 0.15);
+      padding: 1rem 0;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f97316, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* mobile nav : simple stack */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      section {
+        padding: 3.5rem 0;
+      }
+    }
+
+    /* hero */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(125deg, #0b0e14 0%, rgba(11,14,20,0.7) 50%, #0b0e14 100%), url('https://images.unsplash.com/photo-1558611848-73f7eb4001a1?q=80&w=2071&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center 30%;
+      z-index: -1;
+    }
+
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(3rem, 8vw, 5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-highlight {
+      color: var(--accent);
+      border-bottom: 4px solid var(--accent);
+      display: inline-block;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* conversation feature cards / classes */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 28px;
+      padding: 2rem 1.8rem;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(249, 115, 22, 0.1);
+      transition: transform 0.25s ease, box-shadow 0.3s;
+      box-shadow: 0 20px 30px -20px black;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      box-shadow: 0 30px 40px -20px var(--accent-glow);
+    }
+
+    .card i {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+    }
+
+    /* trainer cards */
+    .trainer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .trainer-card {
+      background: var(--bg-card);
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(249,115,22,0.2);
+      transition: 0.25s;
+      text-align: center;
+      padding-bottom: 1.5rem;
+    }
+
+    .trainer-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 20px 30px -12px var(--accent-glow);
+    }
+
+    .trainer-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .trainer-card h4 {
+      font-size: 1.5rem;
+      margin: 1rem 0 0.2rem;
+    }
+
+    .trainer-card p {
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+
+    .chat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(249,115,22,0.15);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      border: 1px solid var(--accent);
+    }
+
+    /* membership */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .plan {
+      background: linear-gradient(145deg, #1a1e28, #131722);
+      border-radius: 32px;
+      padding: 2.5rem 2rem;
+      border: 1px solid #2f3545;
+      transition: all 0.3s;
+    }
+
+    .plan.popular {
+      border: 2px solid var(--accent);
+      transform: scale(1.02);
+      background: #1f2533;
+    }
+
+    .plan h3 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .plan .price {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 1.5rem 0;
+    }
+
+    .plan ul {
+      list-style: none;
+      color: var(--text-muted);
+    }
+
+    .plan li {
+      margin: 0.8rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .plan li i {
+      color: var(--accent);
+    }
+
+    /* conversation starter section (chat preview) */
+    .talk-preview {
+      background: var(--bg-card);
+      border-radius: 48px;
+      padding: 3rem;
+      margin: 4rem 0;
+      border: 1px solid rgba(249,115,22,0.2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .talk-text h3 {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .chat-bubble-demo {
+      display: flex;
+      gap: 1rem;
+      background: #262e3e;
+      padding: 1.5rem 2rem;
+      border-radius: 60px;
+      border-bottom-left-radius: 8px;
+      box-shadow: 0 15px 25px -15px black;
+    }
+
+    .chat-bubble-demo i {
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    /* footer */
+    footer {
+      background: #0a0d12;
+      padding: 3rem 0;
+      border-top: 1px solid rgba(249,115,22,0.15);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+    }
+
+    /* ---------- FLOATING CHAT WIDGET ---------- */
+    .chat-widget {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .chat-button {
+      background: var(--accent);
+      border: none;
+      color: #0b0e14;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      font-size: 2rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(249,115,22,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      border: 2px solid transparent;
+    }
+
+    .chat-button:hover {
+      background: #e05d0b;
+      transform: scale(1.08);
+    }
+
+    .chat-box {
+      width: 340px;
+      max-width: 85vw;
+      background: var(--chat-bg);
+      border-radius: 30px 30px 20px 20px;
+      margin-bottom: 15px;
+      border: 1px solid rgba(249,115,22,0.4);
+      box-shadow: 0 30px 50px -20px black;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      backdrop-filter: blur(16px);
+    }
+
+    .chat-box.open {
+      display: flex;
+    }
+
+    .chat-header {
+      background: var(--accent);
+      padding: 1.2rem 1.2rem;
+      color: #0b0e14;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-header span {
+      font-size: 1.1rem;
+    }
+
+    .close-chat {
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #0b0e14;
+    }
+
+    .chat-messages {
+      padding: 1.2rem;
+      min-height: 260px;
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 10px 16px;
+      border-radius: 22px;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+
+    .message.incoming {
+      background: #2f384c;
+      color: #eef2f9;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .message.outgoing {
+      background: var(--accent);
+      color: #0b0e14;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+      font-weight: 500;
+    }
+
+    .chat-input-area {
+      display: flex;
+      padding: 1rem;
+      border-top: 1px solid #333d52;
+      background: #1a202e;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      background: #262f40;
+      border: 1px solid #3f4a60;
+      border-radius: 40px;
+      padding: 12px 18px;
+      color: white;
+      outline: none;
+    }
+
+    .chat-input-area input::placeholder {
+      color: #9aa4b8;
+    }
+
+    .chat-input-area button {
+      background: var(--accent);
+      border: none;
+      border-radius: 40px;
+      width: 50px;
+      margin-left: 8px;
+      font-size: 1.3rem;
+      color: #0b0e14;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    /* tablet / mobile adjustments */
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .talk-preview {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1.5rem;
+      }
+      .chat-widget {
+        bottom: 15px;
+        right: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="logo">FlexTalk</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#classes">Classes</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#membership">Membership</a>
+        <a href="#talk" id="open-chat-nav" style="color: #f97316;"><i class="fas fa-comment-dots"></i> Let's chat</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO (home) -->
+    <section id="home" class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-content">
+        <h1>Where <span class="hero-highlight">fitness</span> meets real conversation</h1>
+        <p>Train with experts, share your journey, and stay connected. More than a gym — a talking community.</p>
+        <div class="hero-buttons">
+          <a href="#membership" class="btn btn-primary">Join the conversation</a>
+          <a href="#" id="heroChatBtn" class="btn btn-outline"><i class="fas fa-comment"></i> Live chat now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- conversation features (classes as conversation starters) -->
+    <section id="classes">
+      <div class="container">
+        <h2><i class="fas fa-comments"></i> Conversation‑first training</h2>
+        <div class="section-subhead">Every class includes coach discussion, group talk, and live Q&A.</div>
+        <div class="cards-grid">
+          <div class="card">
+            <i class="fas fa-dumbbell"></i>
+            <h3>Strength & talk</h3>
+            <p>Small-group strength sessions with a coach–you never lift alone. Chat between sets.</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-heart-circle-bolt"></i>
+            <h3>Cardio conversations</h3>
+            <p>High energy music and partner motivation. Share pace, goals and high‑fives.</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-people-group"></i>
+            <h3>Mindful yoga circle</h3>
+            <p>End each session with a 10min group chat about wellbeing and progress.</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-message"></i>
+            <h3>Open gym chat</h3>
+            <p>Connect with members via our app & floor coaches. Conversation is our culture.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINERS (conversation experts) -->
+    <section id="trainers">
+      <div class="container">
+        <h2><i class="fas fa-chalkboard-user"></i> Coaches you can really talk to</h2>
+        <div class="section-subhead">They don't just count reps — they listen, adapt and motivate.</div>
+        <div class="trainer-grid">
+          <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1588731247530-4073c279b4b6?w=400&auto=format&fit=crop" alt="trainer Alex" loading="lazy">
+            <h4>Alex Rivera</h4>
+            <p>Head of conversation coaching</p>
+            <span class="chat-badge"><i class="fas fa-comment"></i> chat avail.</span>
+          </div>
+          <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&auto=format&fit=crop" alt="trainer Jordan" loading="lazy">
+            <h4>Jordan Lee</h4>
+            <p>Yoga & mindfulness</p>
+            <span class="chat-badge"><i class="fas fa-comment"></i> chat avail.</span>
+          </div>
+          <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&auto=format&fit=crop" alt="trainer Taylor" loading="lazy">
+            <h4>Taylor Chen</h4>
+            <p>HIIT & community lead</p>
+            <span class="chat-badge"><i class="fas fa-comment"></i> chat avail.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERSHIP -->
+    <section id="membership">
+      <div class="container">
+        <h2><i class="fas fa-credit-card"></i> plans that keep you talking</h2>
+        <div class="pricing-grid">
+          <div class="plan">
+            <h3>Essential</h3>
+            <div class="price">$29</div>
+            <ul>
+              <li><i class="fas fa-check"></i> Gym floor access</li>
+              <li><i class="fas fa-check"></i> Group chat channel</li>
+              <li><i class="fas fa-check"></i> 1 trainer Q&A / week</li>
+            </ul>
+            <a href="#" class="btn btn-outline" style="margin-top:2rem; width:100%; text-align:center;">Choose plan</a>
+          </div>
+          <div class="plan popular">
+            <h3>Connect <span style="font-size:1rem; background: #f97316; padding:0.2rem 1rem; border-radius:40px; margin-left:0.8rem;">🔥 popular</span></h3>
+            <div class="price">$49</div>
+            <ul>
+              <li><i class="fas fa-check"></i> Essential +</li>
+              <li><i class="fas fa-check"></i> Unlimited conversation classes</li>
+              <li><i class="fas fa-check"></i> Direct chat with coaches</li>
+              <li><i class="fas fa-check"></i> Weekly group check‑ins</li>
+            </ul>
+            <a href="#" class="btn btn-primary" style="margin-top:2rem; width:100%; text-align:center;">Start talking</a>
+          </div>
+          <div class="plan">
+            <h3>Premium+</h3>
+            <div class="price">$79</div>
+            <ul>
+              <li><i class="fas fa-check"></i> All access</li>
+              <li><i class="fas fa-check"></i> Personalized coach chat</li>
+              <li><i class="fas fa-check"></i> Guest passes + family chat</li>
+              <li><i class="fas fa-check"></i> Nutrition Q&A sessions</li>
+            </ul>
+            <a href="#" class="btn btn-outline" style="margin-top:2rem; width:100%; text-align:center;">Choose plan</a>
+          </div>
+        </div>
+
+        <!-- conversation callout / chat preview -->
+        <div id="talk" class="talk-preview">
+          <div class="talk-text">
+            <h3><i class="fas fa-comment-dots" style="color: var(--accent);"></i> wanna talk fitness?</h3>
+            <p style="color: var(--text-muted);">Our coaches are online now. Real conversation, zero spam.</p>
+            <button id="openChatFromTalk" class="btn btn-primary" style="border:none; cursor:pointer;"><i class="fas fa-message"></i> Open live chat</button>
+          </div>
+          <div class="chat-bubble-demo">
+            <i class="fas fa-circle-user"></i>
+            <div><strong>Coach Jordan:</strong> “Hey, what’s your goal today? 👋”</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <div class="logo" style="font-size:2rem;">FlexTalk</div>
+          <p style="margin-top:1rem; color:var(--text-muted);">Gym where every rep starts with a conversation.</p>
+        </div>
+        <div>
+          <h4>Chat with us</h4>
+          <p><i class="fas fa-comment"></i> talk@flextalk.com</p>
+          <p><i class="fas fa-phone"></i> +1 (800) 447-7889</p>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <p><i class="fab fa-instagram"></i> @flextalk_gym</p>
+          <p><i class="fab fa-tiktok"></i> @flextalk.chat</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- FLOATING CHAT WIDGET (conversation focused) -->
+  <div class="chat-widget">
+    <div class="chat-box" id="chatBox">
+      <div class="chat-header">
+        <span><i class="fas fa-comment"></i> FlexTalk coach</span>
+        <button class="close-chat" id="closeChatBtn"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="message incoming">👋 Hi! I'm Mira, your virtual coach. How can I help you today?</div>
+        <div class="message incoming">Ask me about classes, memberships, or just chat fitness!</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Type your message...">
+        <button id="sendMsgBtn"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+    <button class="chat-button" id="chatToggleBtn">
+      <i class="fas fa-comment"></i>
+    </button>
+  </div>
+
+  <script>
+    (function() {
+      // ---- CHAT WIDGET LOGIC (conversation focus) ----
+      const chatBox = document.getElementById('chatBox');
+      const toggleBtn = document.getElementById('chatToggleBtn');
+      const closeBtn = document.getElementById('closeChatBtn');
+      const sendBtn = document.getElementById('sendMsgBtn');
+      const chatInput = document.getElementById('chatInput');
+      const chatMessages = document.getElementById('chatMessages');
+
+      // helper to add message
+      function addMessage(text, sender) {
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add('message', sender === 'user' ? 'outgoing' : 'incoming');
+        msgDiv.textContent = text;
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      // auto reply (conversation simulation)
+      function botReply(userMsg) {
+        const lower = userMsg.toLowerCase();
+        let reply = '';
+        if (lower.includes('price') || lower.includes('cost') || lower.includes('membership')) {
+          reply = '🏋️ Memberships start at $29. Want me to send you the plan details?';
+        } else if (lower.includes('class') || lower.includes('schedule')) {
+          reply = 'We have classes every day from 6am to 8pm. Which one are you interested in?';
+        } else if (lower.includes('trainer') || lower.includes('coach')) {
+          reply = 'Our trainers are online right now! Would you like to speak to one?';
+        } else if (lower.includes('hello') || lower.includes('hi')) {
+          reply = 'Hey there! 👊 Ready to crush your goals?';
+        } else {
+          reply = 'That’s interesting! A human coach will get back to you soon. Anything else?';
+        }
+        setTimeout(() => addMessage(reply, 'bot'), 700);
+      }
+
+      // send message
+      function sendMessage() {
+        const msg = chatInput.value.trim();
+        if (msg === '') return;
+        addMessage(msg, 'user');
+        chatInput.value = '';
+        botReply(msg);
+      }
+
+      // open chat
+      function openChat() {
+        chatBox.classList.add('open');
+      }
+      function closeChat() {
+        chatBox.classList.remove('open');
+      }
+
+      // toggle
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (chatBox.classList.contains('open')) {
+          closeChat();
+        } else {
+          openChat();
+        }
+      });
+
+      closeBtn.addEventListener('click', closeChat);
+
+      sendBtn.addEventListener('click', sendMessage);
+      chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+      });
+
+      // open chat from external buttons (conversation focused)
+      document.getElementById('heroChatBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        openChat();
+      });
+      document.getElementById('open-chat-nav').addEventListener('click', (e) => {
+        e.preventDefault();
+        openChat();
+      });
+      document.getElementById('openChatFromTalk').addEventListener('click', (e) => {
+        e.preventDefault();
+        openChat();
+      });
+
+      // close if click outside? not needed. But we want to avoid closing on accidental outside.
+      // Also add welcome message if empty? Already there.
+    })();
+  </script>
+
+  <!-- small style fix for buttons inside <a> etc -->
+  <style>
+    /* extra polish */
+    #openChatFromTalk { background: #f97316; border: none; color: #0b0e14; font-weight: 600; }
+    #heroChatBtn, #open-chat-nav { cursor: pointer; }
+    .chat-badge i { margin-right: 0.2rem; }
+    .trainer-card .chat-badge { margin-top: 0.8rem; display: inline-block; }
+  </style>
+</body>
+</html>
